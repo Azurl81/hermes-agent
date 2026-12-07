@@ -726,6 +726,9 @@ declare global {
         callback: (payload: { kind: string; name: string; params: Record<string, string> }) => void
       ) => () => void
       signalDeepLinkReady?: () => Promise<{ ok: boolean }>
+      /** A pop-out's Sign in to Nous: the main window runs it. */
+      requestCloudSignIn?: () => void
+      onCloudSignInRequested?: (callback: () => void) => () => void
       probePluginRepo?: (payload: {
         identifier?: string
         repo?: string
